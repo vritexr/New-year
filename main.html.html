@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Новогодняя анкета 2026 → 2027 ✨</title>
+
+  <!-- Google Fonts: Playfair Display для заголовков и Manrope для основного текста -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pine: {
+              950: '#071514',
+              900: '#0c2220',
+              800: '#12312e',
+            },
+            champagne: {
+              100: '#fdfaf5',
+              200: '#f5e8cc',
+              300: '#e8cfa0',
+              400: '#d8b470',
+              500: '#c5984b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Глубокий зимний фон с мягким хвойно-ночным градиентом */
+    body {
+      background: radial-gradient(circle at 20% 15%, #163834 0%, #0b1f1e 48%, #071216 100%);
+      color: #fdfaf5;
+      font-family: 'Manrope', sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Эффект матового стекла (Glassmorphism) */
+    .glass-card {
+      background: rgba(18, 43, 41, 0.56);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(232, 207, 160, 0.2);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Поля ввода */
+    .glass-input {
+      background: rgba(7, 21, 20, 0.55);
+      border: 1px solid rgba(232, 207, 160, 0.22);
+      color: #fdfaf5;
+      transition: all 0.25s ease;
+    }
+    .glass-input:focus {
+      outline: none;
+      border-color: #e8cfa0;
+      background: rgba(7, 21, 20, 0.78);
+      box-shadow: 0 0 0 3px rgba(232, 207, 160, 0.14);
+    }
+    .glass-input::placeholder {
+      color: rgba(245, 232, 204, 0.42);
+    }
+
+    /* Чипсы и кнопки выбора */
+    .choice-chip {
+      background: rgba(253, 250, 245, 0.05);
+      border: 1px solid rgba(232, 207, 160, 0.22);
+      color: #f5e8cc;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .choice-chip:hover {
+      background: rgba(232, 207, 160, 0.12);
+      border-color: rgba(232, 207, 160, 0.45);
+    }
+    .choice-chip.active {
+      background: linear-gradient(135deg, rgba(232, 207, 160, 0.26), rgba(197, 152, 75, 0.24));
+      border-color: #e8cfa0;
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(216, 180, 112, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* Главная золотая кнопка */
+    .gold-btn {
+      background: linear-gradient(135deg, #ebd3a7 0%, #d4af68 55%, #bf9246 100%);
+      color: #0b1c1a;
+      box-shadow: 0 10px 28px -6px rgba(212, 175, 104, 0.45);
+      transition: all 0.22s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .gold-btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    /* Плавное появление шагов */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .step-animate {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Тонкий кастомный скроллбар для итоговой карточки */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(232, 207, 160, 0.3);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col min-h-[100dvh] selection:bg-champagne-300/30 selection:text-champagne-100">
+
+  <!-- Фоновый Canvas для мягкого падающего снега и золотых искорок -->
+  <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Мягкое декоративное свечение сверху -->
+  <div class="fixed top-[-120px] left-1/2 -translate-x-1/2 w-[520px] h-[320px] rounded-full bg-champagne-400/10 blur-[100px] pointer-events-none z-0"></div>
+
+  <!-- Верхний компактный заголовок и прогресс-бар -->
+  <header id="progressHeader" class="fixed top-0 left-0 right-0 z-20 px-4 pt-4 pb-3 bg-gradient-to-b from-pine-950/90 via-pine-950/60 to-transparent">
+    <div class="max-w-lg mx-auto">
+      <div class="text-center font-serif text-base sm:text-lg font-semibold text-champagne-200 tracking-wide mb-2">
+        Новогодняя анкета 2026 → 2027 ✨
+      </div>
+      <div class="flex items-center justify-between text-xs font-medium text-champagne-200/80 mb-1.5 px-1">
+        <span id="stepCounter">Вопрос 1 из 11</span>
+        <span id="stepPercent">9%</span>
+      </div>
+      <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-champagne-400 via-champagne-300 to-champagne-200 rounded-full transition-all duration-500 ease-out" style="width: 9%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контейнер приложения -->
+  <main class="relative z-10 flex-1 flex items-center justify-center w-full px-4 pt-24 pb-10 sm:pt-28 sm:pb-14">
+    <div id="appContainer" class="w-full max-w-lg">
+      <!-- Контент экранов рендерится динамически через JS -->
+    </div>
+  </main>
+
+  <!-- Уведомление (Toast) при копировании -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-champagne-200 text-pine-950 font-semibold text-sm shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4 whitespace-nowrap">
+    Скопировано! ✨
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. СОСТОЯНИЕ ПРИЛОЖЕНИЯ (ANSWERS & NAVIGATION)
+       ========================================================================= */
+    const TOTAL_QUESTIONS = 11;
+
+    const initialAnswers = () => ({
+      q1: '',
+      q2Choice: '',
+      q2Detail: '',
+      q3: '',
+      q4Metal: '',
+      q4Style: '',
+      q4Detail: '',
+      q5: '',
+      q6Scents: [],
+      q6Detail: '',
+      q7: '',
+      q8: '',
+      q9: '',
+      q10Pair1: '',
+      q10Pair2: '',
+      q10Pair3: '',
+      q11: ''
+    });
+
+    let state = {
+      screen: 'question', // Сразу открываем первый вопрос ('question' | 'final')
+      step: 1,            // 1..11
+      answers: initialAnswers()
+    };
+
+    const appContainer = document.getElementById('appContainer');
+    const progressHeader = document.getElementById('progressHeader');
+    const progressBar = document.getElementById('progressBar');
+    const stepCounter = document.getElementById('stepCounter');
+    const stepPercent = document.getElementById('stepPercent');
+
+    /* =========================================================================
+       2. РЕНДЕРИНГ ЭКРАНОВ
+       ========================================================================= */
+    function render() {
+      if (state.screen === 'question') {
+        progressHeader.classList.remove('hidden');
+        updateProgress();
+        renderQuestion(state.step);
+      } else if (state.screen === 'final') {
+        progressHeader.classList.add('hidden');
+        renderFinal();
+        triggerGoldConfetti();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgress() {
+      const percent = Math.round((state.step / TOTAL_QUESTIONS) * 100);
+      stepCounter.textContent = `Вопрос ${state.step} из ${TOTAL_QUESTIONS}`;
+      stepPercent.textContent = `${percent}%`;
+      progressBar.style.width = `${percent}%`;
+    }
+
+    // --- 11 ВОПРОСОВ ПОШАГОВО ---
+    function renderQuestion(step) {
+      let questionHtml = '';
+
+      switch (step) {
+        case 1:
+          questionHtml = `
+            <h2 class="font-serif text-2xl sm:text-3xl text-champagne-100 leading-snug mb-3">
+              Если описать твой этот год одним фильмом, песней или мемом — что это будет?
+            </h2>
+            <p class="text-xs sm:text-sm text-champagne-200/65 mb-5">Первое, что пришло в голову ✨</p>
+            <textarea
+              id="q1Input"
+              rows="3"
+              placeholder="Название фильма, трека или описание мема..."
+              class="glass-input w-full rounded-2xl px-4 py-3.5 text-base resize-none"
+            >${escapeHtml(state.answers.q1)}</textarea>
+          `;
+          break;
+
+        case 2:
+          const q2Options = [
+            'Уютно дома 🛋️',
+            'Куда-то выбраться ✨',
+            'И то, и другое'
+          ];
+          questionHtml = `
+            <h2 class="font-serif text-2xl sm:text-3xl text-champagne-100 leading-snug mb-5">
+              Твой идеальный зимний выходной: укутаться дома с чем-то вкусным или куда-то выбраться?
+            </h2>
+            <div class="flex flex-col gap-2.5 mb-5" id="q2Choices">
+              ${q2Options.map(opt => `
+                <button
+                  type="button"
+                  data-value="${escapeHtml(opt)}"
+                  class="choice-chip w-full text-left rounded-2xl px-4 py-3.5 text-sm sm:text-base font-medium cursor-pointer ${state.answers.q2Choice === opt ? 'active' : ''}"
+                >
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+            <label for="q2DetailInput" class="block text-xs text-champagne-200/70 mb-2 pl-1">
+              Если выбраться — то куда? (или что вкусное дома?)
+            </label>
+            <input
+              id="q2DetailInput"
+              type="text"
+              value="${escapeHtml(state.answers.q2Detail)}"
+              placeholder="Напиши пару слов..."
+              class="glass-input w-full rounded-2xl px-4 py-3.5 text-base"
+            />
+          `;
+          break;
+
+        case 3:
+          questionHtml = `
+            <h2 class="font-serif text-2xl sm:text-3xl text-champagne-100 leading-snug mb-3">
+              Какая мелочь в быту, уходе или на работе сейчас немного бесит, и руки не доходят её обновить?
+            </h2>
+            <p class="text-xs sm:text-sm text-champagne-200/65 mb-5">Можно даже самую неожиданную штуку</p>
+            <textarea
+              id="q3Input"
+              rows="4"
+              placeholder="Например: старый фен, неудобная кружка, закончившийся крем..."
+              class="glass-input w-full rounded-2xl px-4 py-3.5 text-base resize-none"
+            >${escapeHtml(state.answers.q3)}</textarea>
+          `;
+          break;
+
+        case 4:
+          const metals = ['Золото', 'Серебро', 'И то, и другое', 'Не ношу украшения'];
+          const styles = ['Аккуратный минимализм', 'Яркое и заметное', 'По настроению'];
+          questionHtml = `
+            <h2 class="font-serif text-2xl sm:text-3xl text-champagne-100 leading-snug mb-5">
+              Команда золота или серебра? И что ближе — аккуратный минимализм или что-то яркое и заметное?
+            </h2>
+            <div class="mb-5">
+              <p class="text-xs uppercase tracking-wider text-champagne-300/80 mb-2.5 pl-1">Металл</p>
+              <div class="grid grid-cols-2 gap-2.5" id="q4Metals">
+                ${metals.map(m => `
+                  <button
+                    type="button"
+                    data-value="${escapeHtml(m)}"
+                    class="choice-chip rounded-2xl px-3.5 py-3 text-sm font-medium text-center cursor-pointer ${state.answers.q4Metal === m ? 'active' : ''}"
+                  >
+                    ${m}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="mb-5">
+              <p class="text-xs uppercase tracking-wider text-champagne-300/80 mb-2.5 pl-1">Стиль</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="q4Styles">
+                ${styles.map(s => `
+                  <button
+                    type="button"
+                    data-value="${escapeHtml(s)}"
+                    class="choice-chip rounded-2xl px-3.5 py-3 text-sm font-medium text-center cursor-pointer ${state.answers.q4Style === s ? 'active' : ''}"
+                  >
+                    ${s}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <input
+              id="q4DetailInput"
+              type="text"
+              value="${escapeHtml(state.answers.q4Detail)}"
+              placeholder="Комментарий, если хочешь что-то добавить (необязательно)"
+              class="glass-input w-full rounded-2xl px-4 py-3.5 text-sm sm:text-base"
+            />
+          `;
+          break;
+
+        case 5:
+          questionHtml = `
+            <h2 class="font-serif text-2xl sm:text-3xl text-champagne-100 leading-snug mb-3">
+              Что из того, что тебе недавно попадалось в рилсах, тиктоке или у подруг, вызвало мысль «блин, прикольно, мне тоже такое надо»?
+            </h2>
+            <p class="text-xs sm:text-sm text-champagne-200/65 mb-5">Вспоминай всё, что сохраняла в закладки</p>
+            <textarea
+              id="q5Input"
+              rows="4"
+              placeholder="Напиши, что приглянулось..."
+              class="glass-input w-full rounded-2xl px-4 py-3.5 text-base resize-none"
+            >${escapeHtml(state.answers.q5)}</textarea>
+          `;
+          break;
+
+        case 6:
+          const scents = [
+            'Сладкие / тёплые',
+            'Свежие',
+            'Древесные',
+            'Цитрусовые',
+            'Цветочные',
+            'Вообще без запаха'
+          ];
+          questionHtml = `
+            <h2 class="font-serif text-2xl sm:text-3xl text-champagne-100 leading-snug mb-2">
+              Какие запахи тебе сейчас нравятся больше всего?
+            </h2>
+            <p class="text-xs sm:text-sm text-champagne-200/65 mb-5">Можно выбрать сразу несколько вариантов</p>
+            <div class="flex flex-wrap gap-2.5 mb-5" id="q6Scents">
+              ${scents.map(sc => `
+                <button
+                  type="button"
+                  data-value="${escapeHtml(sc)}"
+                  class="choice-chip rounded-2xl px-4 py-3 text-sm font-medium cursor-pointer ${state.answers.q6Scents.includes(sc) ? 'active' : ''}"
+                >
+                  ${sc}
+                </button>
+              `).join('')}
+            </div>
+            <input
+              id="q6DetailInput"
+              type="text"
+              value="${escapeHtml(state.answers.q6Detail)}"
+              placeholder="Любимые ноты или примеры ароматов (необязательно)"
+              class="glass-input w-full rounded-2xl px-4 py-3.5 text-sm sm:text-base"
+            />
+          `;
+          break;
+
+        case 7:
+          questionHtml = `
+            <h2 class="font-serif text-2xl sm:text-3xl text-champagne-100 leading-snug mb-3">
+              Если бы завтра появился лишний свободный день и безлимит на любое хобби, обучение или мастер-класс — куда бы ты пошла?
+            </h2>
+            <p class="text-xs sm:text-sm text-champagne-200/65 mb-5">Гончарка, вокал, танцы, кулинария, что угодно</p>
+            <textarea
+              id="q7Input"
+              rows="4"
+              placeholder="Твой идеальный мастер-класс или занятие..."
+              class="glass-input w-full rounded-2xl px-4 py-3.5 text-base resize-none"
+            >${escapeHtml(state.answers.q7)}</textarea>
+          `;
+          break;
+
+        case 8:
+          questionHtml = `
+            <h2 class="font-serif text-2xl sm:text-3xl text-champagne-100 leading-snug mb-3">
+              Назови вещь, которую ты давно хочешь, но тебе всегда немного жалко тратить на неё деньги самой.
+            </h2>
+            <p class="text-xs sm:text-sm text-champagne-200/65 mb-5">Обещаю никому не рассказывать 🤫</p>
+            <textarea
+              id="q8Input"
+              rows="4"
+              placeholder="Та самая вещь из категории «хочется, но потом»..."
+              class="glass-input w-full rounded-2xl px-4 py-3.5 text-base resize-none"
+            >${escapeHtml(state.answers.q8)}</textarea>
+          `;
+          break;
+
+        case 9:
+          questionHtml = `
+            <h2 class="font-serif text-2xl sm:text-3xl text-champagne-100 leading-snug mb-2">
+              Накидай 3–4 абсолютно случайные штуки, которые гарантированно поднимают тебе настроение
+            </h2>
+            <p class="text-xs sm:text-sm text-champagne-200/65 mb-5">От любимых конфет до чего угодно</p>
+            <textarea
+              id="q9Input"
+              rows="4"
+              placeholder="Например: матча-латте, свечи с ванилью, любимые конфеты, тёплые носки..."
+              class="glass-input w-full rounded-2xl px-4 py-3.5 text-base resize-none"
+            >${escapeHtml(state.answers.q9)}</textarea>
+          `;
+          break;
+
+        case 10:
+          const pairs = [
+            { key: 'q10Pair1', left: 'Эмоции и впечатления', right: 'Красивая вещь на память' },
+            { key: 'q10Pair2', left: 'Что-то уютное для дома', right: 'Что-то для выхода в свет' },
+            { key: 'q10Pair3', left: 'Полный сюрприз', right: 'Подарок из вишлиста' }
+          ];
+          questionHtml = `
+            <h2 class="font-serif text-2xl sm:text-3xl text-champagne-100 leading-snug mb-2">
+              Быстрый блиц — выбери одно из двух в каждой паре:
+            </h2>
+            <p class="text-xs sm:text-sm text-champagne-200/65 mb-6">Отвечай не раздумывая</p>
+            <div class="space-y-4">
+              ${pairs.map(pair => `
+                <div class="grid grid-cols-2 gap-2.5" data-pair-key="${pair.key}">
+                  <button
+                    type="button"
+                    data-value="${escapeHtml(pair.left)}"
+                    class="choice-chip rounded-2xl p-3.5 text-xs sm:text-sm font-medium text-center leading-snug cursor-pointer flex items-center justify-center min-h-[64px] ${state.answers[pair.key] === pair.left ? 'active' : ''}"
+                  >
+                    ${pair.left}
+                  </button>
+                  <button
+                    type="button"
+                    data-value="${escapeHtml(pair.right)}"
+                    class="choice-chip rounded-2xl p-3.5 text-xs sm:text-sm font-medium text-center leading-snug cursor-pointer flex items-center justify-center min-h-[64px] ${state.answers[pair.key] === pair.right ? 'active' : ''}"
+                  >
+                    ${pair.right}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          break;
+
+        case 11:
+          questionHtml = `
+            <h2 class="font-serif text-2xl sm:text-3xl text-champagne-100 leading-snug mb-3">
+              Какое чувство или состояние ты хочешь забрать с собой в новый год?
+            </h2>
+            <p class="text-xs sm:text-sm text-champagne-200/65 mb-5">Пара слов о твоём идеальном 2027 ✨</p>
+            <textarea
+              id="q11Input"
+              rows="3"
+              placeholder="Спокойствие, лёгкость, драйв, уют..."
+              class="glass-input w-full rounded-2xl px-4 py-3.5 text-base resize-none"
+            >${escapeHtml(state.answers.q11)}</textarea>
+          `;
+          break;
+      }
+
+      appContainer.innerHTML = `
+        <section class="glass-card rounded-3xl p-6 sm:p-8 step-animate">
+          <div class="mb-8">
+            ${questionHtml}
+          </div>
+
+          <!-- Навигация Назад / Далее -->
+          <div class="flex items-center gap-3 pt-3 border-t border-white/10">
+            ${step > 1 ? `
+              <button
+                id="backBtn"
+                type="button"
+                class="px-5 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-champagne-200 text-sm sm:text-base font-medium transition cursor-pointer"
+              >
+                ← Назад
+              </button>
+            ` : ''}
+            <button
+              id="nextBtn"
+              type="button"
+              class="gold-btn flex-1 py-3.5 px-6 rounded-2xl text-sm sm:text-base font-semibold cursor-pointer"
+            >
+              ${step === TOTAL_QUESTIONS ? 'Завершить ✨' : 'Далее →'}
+            </button>
+          </div>
+        </section>
+      `;
+
+      bindQuestionEvents(step);
+    }
+
+    // Привязка обработчиков событий для текущего шага
+    function bindQuestionEvents(step) {
+      if (step === 1) {
+        document.getElementById('q1Input').addEventListener('input', e => state.answers.q1 = e.target.value);
+      } else if (step === 2) {
+        document.querySelectorAll('#q2Choices button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.answers.q2Choice = btn.dataset.value;
+            document.querySelectorAll('#q2Choices button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+        document.getElementById('q2DetailInput').addEventListener('input', e => {
+          state.answers.q2Detail = e.target.value;
+        });
+      } else if (step === 3) {
+        document.getElementById('q3Input').addEventListener('input', e => state.answers.q3 = e.target.value);
+      } else if (step === 4) {
+        document.querySelectorAll('#q4Metals button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.answers.q4Metal = btn.dataset.value;
+            document.querySelectorAll('#q4Metals button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+        document.querySelectorAll('#q4Styles button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.answers.q4Style = btn.dataset.value;
+            document.querySelectorAll('#q4Styles button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+        document.getElementById('q4DetailInput').addEventListener('input', e => {
+          state.answers.q4Detail = e.target.value;
+        });
+      } else if (step === 5) {
+        document.getElementById('q5Input').addEventListener('input', e => state.answers.q5 = e.target.value);
+      } else if (step === 6) {
+        document.querySelectorAll('#q6Scents button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.value;
+            const idx = state.answers.q6Scents.indexOf(val);
+            if (idx > -1) {
+              state.answers.q6Scents.splice(idx, 1);
+              btn.classList.remove('active');
+            } else {
+              state.answers.q6Scents.push(val);
+              btn.classList.add('active');
+            }
+          });
+        });
+        document.getElementById('q6DetailInput').addEventListener('input', e => {
+          state.answers.q6Detail = e.target.value;
+        });
+      } else if (step === 7) {
+        document.getElementById('q7Input').addEventListener('input', e => state.answers.q7 = e.target.value);
+      } else if (step === 8) {
+        document.getElementById('q8Input').addEventListener('input', e => state.answers.q8 = e.target.value);
+      } else if (step === 9) {
+        document.getElementById('q9Input').addEventListener('input', e => state.answers.q9 = e.target.value);
+      } else if (step === 10) {
+        document.querySelectorAll('[data-pair-key]').forEach(group => {
+          const key = group.dataset.pairKey;
+          group.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.answers[key] = btn.dataset.value;
+              group.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+            });
+          });
+        });
+      } else if (step === 11) {
+        document.getElementById('q11Input').addEventListener('input', e => state.answers.q11 = e.target.value);
+      }
+
+      const backBtn = document.getElementById('backBtn');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          if (state.step > 1) {
+            state.step -= 1;
+            render();
+          }
+        });
+      }
+
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (state.step < TOTAL_QUESTIONS) {
+          state.step += 1;
+        } else {
+          state.screen = 'final';
+        }
+        render();
+      });
+    }
+
+    // --- ФИНАЛ И ОТПРАВКА РЕЗУЛЬТАТОВ ---
+    function buildSummaryItems() {
+      const a = state.answers;
+      const items = [];
+
+      const q2Text = [a.q2Choice, a.q2Detail.trim()].filter(Boolean).join(' — ');
+      const q4Text = [
+        [a.q4Metal, a.q4Style].filter(Boolean).join(' / '),
+        a.q4Detail.trim()
+      ].filter(Boolean).join(' — ');
+      const q6Text = [a.q6Scents.join(', '), a.q6Detail.trim()].filter(Boolean).join(' — ');
+      const q10List = [a.q10Pair1, a.q10Pair2, a.q10Pair3].filter(Boolean);
+
+      items.push({ label: '🎬 1. Год одним фильмом/песней/мемом', value: a.q1.trim() || '—' });
+      items.push({ label: '❄️ 2. Идеальный зимний выходной', value: q2Text || '—' });
+      items.push({ label: '🔧 3. Мелочь, которую хочется обновить', value: a.q3.trim() || '—' });
+      items.push({ label: '💍 4. Металл и стиль', value: q4Text || '—' });
+      items.push({ label: '📱 5. «Мне тоже такое надо» из рилсов', value: a.q5.trim() || '—' });
+      items.push({ label: '🌸 6. Любимые запахи', value: q6Text || '—' });
+      items.push({ label: '🎨 7. Хобби или мастер-класс мечты', value: a.q7.trim() || '—' });
+      items.push({ label: '🎁 8. Давно хочу, но жалко купить самой', value: a.q8.trim() || '—' });
+      items.push({ label: '✨ 9. Штуки для настроения', value: a.q9.trim() || '—' });
+      items.push({ label: '⚡ 10. Быстрый блиц', value: q10List.length ? q10List.join(' • ') : '—' });
+      items.push({ label: '🥂 11. Состояние на новый год', value: a.q11.trim() || '—' });
+
+      return items;
+    }
+
+    function buildFormattedText() {
+      const header = `🎄 Новогодняя анкета 2026 → 2027 ✨\n\n`;
+      const body = buildSummaryItems()
+        .map(item => `${item.label}:\n${item.value}`)
+        .join('\n\n');
+      return header + body;
+    }
+
+    function renderFinal() {
+      const summaryItems = buildSummaryItems();
+      const formattedText = buildFormattedText();
+      const telegramUrl = `https://t.me/share/url?url=&text=${encodeURIComponent(formattedText)}`;
+
+      appContainer.innerHTML = `
+        <section class="glass-card rounded-3xl p-6 sm:p-8 step-animate">
+          <div class="text-center mb-6">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-champagne-300/15 border border-champagne-300/35 text-2xl mb-4">
+              🎄
+            </div>
+            <h2 class="font-serif text-3xl text-champagne-100 font-semibold mb-2">
+              Готово! Спасибо за ответы 🎄✨
+            </h2>
+            <p class="text-champagne-200/80 text-sm">
+              Теперь можно отправить анкету в чат или скопировать текст.
+            </p>
+          </div>
+
+          <!-- Итоговая карточка с ответами -->
+          <div class="bg-pine-950/60 border border-champagne-300/20 rounded-2xl p-4 sm:p-5 max-h-[300px] overflow-y-auto custom-scroll space-y-3.5 mb-6">
+            ${summaryItems.map(item => `
+              <div class="border-b border-white/5 pb-2.5 last:border-none last:pb-0">
+                <div class="text-[11px] uppercase tracking-wider text-champagne-300/75 mb-0.5">${escapeHtml(item.label)}</div>
+                <div class="text-sm text-champagne-100 leading-relaxed whitespace-pre-wrap">${escapeHtml(item.value)}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Кнопки действий -->
+          <div class="space-y-3">
+            <a
+              href="${telegramUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="gold-btn flex items-center justify-center gap-2 w-full rounded-2xl py-4 px-6 font-semibold text-base text-center"
+            >
+              Отправить в Telegram ✈️
+            </a>
+
+            <button
+              id="copyBtn"
+              type="button"
+              class="w-full rounded-2xl py-3.5 px-6 bg-white/8 hover:bg-white/14 border border-champagne-300/30 text-champagne-100 font-medium text-sm sm:text-base transition cursor-pointer"
+            >
+              Скопировать ответы 📋
+            </button>
+          </div>
+
+          <div class="text-center mt-5">
+            <button
+              id="editBtn"
+              type="button"
+              class="text-xs sm:text-sm text-champagne-200/65 hover:text-champagne-200 underline underline-offset-4 transition cursor-pointer"
+            >
+              Изменить ответы
+            </button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('copyBtn').addEventListener('click', () => {
+        copyTextToClipboard(formattedText);
+      });
+
+      document.getElementById('editBtn').addEventListener('click', () => {
+        state.screen = 'question';
+        state.step = 1;
+        render();
+      });
+    }
+
+    /* =========================================================================
+       3. КОПИРОВАНИЕ В БУФЕР ОБМЕНА И TOAST-УВЕДОМЛЕНИЕ
+       ========================================================================= */
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast();
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showToast).catch(() => {});
+        }
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /* =========================================================================
+       4. АНИМАЦИЯ ПАДАЮЩЕГО СНЕГА И ЗОЛОТОГО САЛЮТА (HTML5 CANVAS)
+       ========================================================================= */
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let snowflakes = [];
+    let sparkles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initSnow();
+    }
+
+    function initSnow() {
+      const count = Math.min(75, Math.floor(window.innerWidth / 12));
+      snowflakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.8,
+        speedY: Math.random() * 0.65 + 0.25,
+        speedX: (Math.random() - 0.5) * 0.35,
+        opacity: Math.random() * 0.5 + 0.2
+      }));
+    }
+
+    function triggerGoldConfetti() {
+      const colors = ['#f5e8cc', '#e8cfa0', '#d4af68', '#ffffff', '#f3c979'];
+      const originX = canvas.width / 2;
+      const originY = canvas.height * 0.32;
+      for (let i = 0; i < 65; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5.5 + 1.8;
+        sparkles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          size: Math.random() * 3.5 + 1.8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: Math.random() * 0.014 + 0.008
+        });
+      }
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Снежинки
+      for (const flake of snowflakes) {
+        flake.y += flake.speedY;
+        flake.x += flake.speedX + Math.sin(flake.y * 0.01) * 0.2;
+
+        if (flake.y > canvas.height) {
+          flake.y = -5;
+          flake.x = Math.random() * canvas.width;
+        }
+        if (flake.x > canvas.width) flake.x = 0;
+        if (flake.x < 0) flake.x = canvas.width;
+
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(253, 250, 245, ${flake.opacity})`;
+        ctx.fill();
+      }
+
+      // Золотые искорки салюта
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const p = sparkles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08; // легкая гравитация
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      resizeCanvas();
+      animateCanvas();
+      render();
+    };
+  </script>
+</body>
+</html>
